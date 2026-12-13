@@ -1,0 +1,35 @@
+
+X main LAB3 CI/CD · 49134194759
+Triggered via workflow_dispatch about 2 minutes ago
+
+JOBS
+✓ build in 15s (ID 151144066181)
+X deploy-and-test in 38s (ID 151144166625)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/download-artifact@v4
+  ✓ Load the image and deploy with Compose
+  X Verify HTTP, mounted template, logs, network and Django
+  ✓ Record service diagnostics
+  ✓ Run actions/upload-artifact@v4
+  ✓ Stop verification services
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+build: .github#2
+
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+deploy-and-test: .github#2
+
+X Process completed with exit code 1.
+deploy-and-test: .github#9
+
+
+ARTIFACTS
+trpo-lab3-diagnostics
+trpo-lab3-image
+
+To see what failed, try: gh run view 49134194759 --log-failed
+View this run on GitHub: https://github.com/Richinb/TRPO/actions/runs/49134194759
