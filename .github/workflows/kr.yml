@@ -1,0 +1,100 @@
+name: KR Journal CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - KR/api/**
+      - KR/web/**
+      - KR/scripts/**
+      - KR/init.sh
+      - KR/docker-compose.yaml
+      - .github/workflows/kr.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: KR
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build both services
+        run: |
+          sh init.sh
+          docker compose build
+      - name: Verify the API and web service
+        run: |
+          docker compose up -d --wait --wait-timeout 90
+          docker compose exec -T api python manage.py test
+          docker compose exec -T web python manage.py test
+      - name: Package the tested images
+        run: |
+          set -o pipefail
+          docker save trpo-kr-api:local trpo-kr-web:local | gzip > kr-images.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kr-images
+          path: KR/kr-images.tar.gz
+          retention-days: 7
+      - name: Stop test services
+        if: always()
+        run: |
+          docker compose ps
+          docker compose logs --tail 35
+          docker compose down --volumes
+
+  deploy-verify:
+    needs: build-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: kr-images
+          path: KR
+      - name: Deploy images to a clean runner
+        run: |
+          docker load --input kr-images.tar.gz
+          sh init.sh
+          docker compose up -d --no-build --wait --wait-timeout 90
+          python3 scripts/smoke.py
+      - name: Capture the verified browser scenario
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install playwright
+          if ! command -v google-chrome >/dev/null && ! command -v chromium >/dev/null; then
+            .venv/bin/python -m playwright install --with-deps chromium
+          fi
+          .venv/bin/python scripts/capture.py
+      - name: Verify failure handling and recovery
+        run: |
+          docker compose stop api
+          code=$(curl -sS -o unavailable.html -w '%{http_code}' http://127.0.0.1:8010/)
+          test "$code" = 503
+          grep -q 'Сервис заявок временно недоступен' unavailable.html
+          echo "PASS: HTTP 503 with a readable user message during API outage"
+          docker compose up -d --no-build --wait --wait-timeout 90
+          curl --fail --silent http://127.0.0.1:8010/health/
+      - name: Collect deployment evidence
+        if: always()
+        run: |
+          mkdir -p results
+          docker compose ps > results/compose-ps.txt
+          docker compose logs --no-color --tail=35 > results/compose.log
+          uname -sm > results/runtime.txt
+          docker -v >> results/runtime.txt
+          docker compose version >> results/runtime.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kr-results
+          path: KR/results/
+      - name: Stop verification services
+        if: always()
+        run: docker compose down --volumes

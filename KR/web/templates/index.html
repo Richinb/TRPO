@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Журнал заявок · Техподдержка</title>
+<style>
+:root{color-scheme:light;--text:#142020;--accent:#155b4c;--line:#dce4df;--muted:#4b625b}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f3;color:var(--text);font:16px/1.5 system-ui,sans-serif}
+header{background:#102f28;color:#fff}
+.wrap{max-width:1070px;margin:auto;padding:0 24px}
+header .wrap{padding-top:23px;padding-bottom:24px}
+header p{margin:0;color:#c4ddd4}
+h1{font-size:clamp(28px,5vw,41px);margin:2px 0 0;letter-spacing:-.04em}
+h2{font-size:21px;margin:0 0 16px}
+main{padding-top:24px!important;padding-bottom:42px!important}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.create{display:grid;grid-template-columns:2fr 1fr auto;align-items:end;gap:14px}
+label{display:block;font-weight:600;margin-bottom:4px}
+input{display:block;width:100%;padding:10px 12px;border:1px solid #aebfb7;border-radius:8px;font:inherit}
+button,a.button{border:1px solid transparent;border-radius:8px;padding:10px 13px;background:var(--accent);color:white;font:600 15px system-ui;cursor:pointer;text-decoration:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #328679;outline-offset:3px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{font-size:14px;text-decoration:none;color:var(--accent);padding:5px 10px;border:1px solid var(--line);border-radius:7px}
+nav a[aria-current]{background:#e2f0e9;border-color:#94b6a7;font-weight:650}
+.ticket{display:grid;grid-template-columns:56px minmax(0,1fr) 100px 90px;align-items:center;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
+.ticket small{display:block;color:var(--muted)}
+.ticket div{overflow-wrap:anywhere}
+.badge{color:#185540;background:#e1f4eb;border-radius:5px;padding:4px 8px;justify-self:start;font-size:13px;font-weight:650}
+.badge.closed{color:#47564f;background:#edf0ee}
+.ticket button{background:white;border-color:#b9ccc3;color:var(--accent);width:100%;padding:7px}
+.errorlist,.notice{color:#882d24}
+.field .errorlist{padding-left:16px;margin:4px 0;font-size:14px}
+p.empty{margin-bottom:0;color:var(--muted)}
+.meta{color:var(--muted);font-size:15px;margin:0 0 14px}
+@media(max-width:630px){.create{grid-template-columns:1fr}.ticket{grid-template-columns:42px minmax(0,1fr) auto}.ticket form{grid-column:2 / -1;justify-self:end}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>Техническая поддержка</p><h1>Журнал заявок</h1></div></header>
+<main class="wrap">
+{% if unavailable %}
+<section class="card" role="alert">
+  <h2>Сервис заявок временно недоступен</h2>
+  <p>Проверьте журнал после восстановления связи. Если вы отправляли заявку, сначала убедитесь, что она появилась в списке.</p>
+  <a class="button" href="/">Вернуться в журнал</a>
+</section>
+{% elif missing %}
+<section class="card" role="alert"><h2>Заявка не найдена</h2><a class="button" href="/">Вернуться в журнал</a></section>
+{% else %}
+<section class="card" aria-labelledby="create-heading">
+<h2 id="create-heading">Новое обращение</h2>
+{{ form.non_field_errors }}
+<form method="post" class="create" action="/">
+  {% csrf_token %}
+  {% for field in form %}
+    <div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+  {% endfor %}
+  <button>Добавить</button>
+</form>
+</section>
+<section class="card" aria-labelledby="list-heading">
+  <div class="row"><h2 id="list-heading">Заявки</h2>
+  <nav aria-label="Фильтр по статусу">
+    <a href="/" {% if status == "all" %}aria-current="page"{% endif %}>Все {{ counts.total }}</a>
+    <a href="/?status=open" {% if status == "open" %}aria-current="page"{% endif %}>Открытые {{ counts.open }}</a>
+    <a href="/?status=closed" {% if status == "closed" %}aria-current="page"{% endif %}>Закрытые {{ counts.closed }}</a>
+  </nav></div>
+  <p class="meta">До {{ limit }} последних записей по выбранному статусу</p>
+  {% for ticket in tickets %}
+  <article class="ticket">
+    <small>№ {{ ticket.id }}</small>
+    <div><strong>{{ ticket.title }}</strong><small>{{ ticket.author }} · {{ ticket.created|date:"d.m.Y H:i" }}</small></div>
+    {% if ticket.closed %}
+    <span class="badge closed">Закрыта</span>
+    {% else %}
+    <span class="badge">Открыта</span>
+    <form method="post" action="{% url 'close' ticket.id %}">{% csrf_token %}<button>Закрыть</button></form>
+    {% endif %}
+  </article>
+  {% empty %}
+  <p class="empty">Заявок с выбранным статусом пока нет.</p>
+  {% endfor %}
+</section>
+{% endif %}
+</main>
+</body>
+</html>
