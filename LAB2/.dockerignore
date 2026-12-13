@@ -1,0 +1,6 @@
+.env
+.git
+*.docx
+*.png
+__pycache__
+.venv*

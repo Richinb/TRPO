@@ -1,0 +1,22 @@
+
+$ docker -v
+Docker version 29.9.2, build a82e528
+
+$ docker-compose -v
+Docker Compose version v2.40.3
+
+$ hostname
+36a97b342ee3
+
+$ docker ps -a
+CONTAINER ID   IMAGE                COMMAND                  CREATED              STATUS                        PORTS                      NAMES
+a4d43b32f03c   trpo-lab2:1.0        "sh -c 'python manag…"   About a minute ago   Up About a minute             127.0.0.1:8007->8000/tcp   lab2-web-1
+6755f4f6f63d   postgres:16-alpine   "docker-entrypoint.s…"   About a minute ago   Up About a minute (healthy)   5432/tcp                   lab2-db-1
+
+$ docker compose exec -T db psql -U lab2 -d tickets -c "SELECT id, closed FROM desk_ticket ORDER BY id"
+ id | closed 
+----+--------
+  1 | t
+  2 | f
+(2 rows)
+
