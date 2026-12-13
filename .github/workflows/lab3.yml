@@ -1,0 +1,80 @@
+name: LAB3 CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - LAB3/desk/**
+      - LAB3/templates/**
+      - LAB3/scripts/**
+      - LAB3/Dockerfile
+      - LAB3/docker-compose.yaml
+      - LAB3/init.sh
+      - LAB3/manage.py
+      - LAB3/requirements.txt
+      - LAB3/.dockerignore
+      - .github/workflows/lab3.yml
+  workflow_dispatch:
+    inputs:
+      simulate_failure:
+        description: Expect HTTP 418 to demonstrate a failing smoke test
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and package the image
+        run: |
+          docker build --tag trpo-lab3:ci LAB3
+          docker save trpo-lab3:ci | gzip > trpo-lab3-image.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trpo-lab3-image
+          path: trpo-lab3-image.tar.gz
+          retention-days: 7
+
+  deploy-and-test:
+    needs: build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: LAB3
+    env:
+      APP_IMAGE: trpo-lab3:ci
+      EXPECTED_STATUS: ${{ inputs.simulate_failure && '418' || '200' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: trpo-lab3-image
+          path: LAB3
+      - name: Load the image and deploy with Compose
+        run: |
+          docker load --input trpo-lab3-image.tar.gz
+          sh init.sh
+          docker compose up -d --wait --wait-timeout 60
+      - name: Verify HTTP, mounted template, logs, network and Django
+        run: sh scripts/check.sh
+      - name: Record service diagnostics
+        if: always()
+        run: |
+          mkdir -p results
+          docker compose ps > results/compose-ps.txt || true
+          docker compose logs --no-color > results/compose.log || true
+          if test -f logs/access.log; then
+            cp logs/access.log results/access.log
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trpo-lab3-diagnostics
+          path: LAB3/results
+      - name: Stop verification services
+        if: always()
+        run: docker compose down --volumes

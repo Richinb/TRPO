@@ -1,0 +1,12 @@
+.env
+.git
+*.docx
+*.png
+__pycache__
+.venv*
+results/
+README.md
+logs/
+results/
+templates/
+README.md

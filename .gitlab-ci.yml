@@ -1,0 +1,39 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  APP_IMAGE: trpo-lab3:${CI_COMMIT_SHORT_SHA}
+  EXPECTED_STATUS: "200"
+
+build_lab3:
+  stage: build
+  tags: [lab3-shell]
+  script:
+    - docker build --tag "$APP_IMAGE" LAB3
+    - docker save "$APP_IMAGE" | gzip > trpo-lab3-image.tar.gz
+  artifacts:
+    paths: [trpo-lab3-image.tar.gz]
+    expire_in: 1 week
+
+deploy_and_test_lab3:
+  stage: deploy
+  tags: [lab3-shell]
+  needs: [build_lab3]
+  resource_group: lab3-target
+  script:
+    - docker load --input trpo-lab3-image.tar.gz
+    - cd LAB3
+    - sh init.sh
+    - docker compose up -d --wait --wait-timeout 60
+    - sh scripts/check.sh
+  after_script:
+    - cd LAB3
+    - mkdir -p results
+    - docker compose ps > results/compose-ps.txt || true
+    - docker compose logs --no-color > results/compose.log || true
+    - if test -f logs/access.log; then cp logs/access.log results/access.log; fi
+    - docker compose down --volumes
+  artifacts:
+    when: always
+    paths: [LAB3/results/]

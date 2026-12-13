@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: tickets
+      POSTGRES_USER: lab2
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "lab2", "-d", "tickets"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks: [student]
+  web:
+    image: ${APP_IMAGE:-richinb/trpo:lab3}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8008}:8000"
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD}
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY}
+      LOG_DIR: /var/log/trpo
+      LOG_FILE: access.log
+      TEMPLATE_DIR: /app/templates
+    volumes:
+      - type: bind
+        source: ./logs
+        target: /var/log/trpo
+      - type: volume
+        source: templates
+        target: /app/templates
+        read_only: true
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [student]
+
+volumes:
+  pgdata:
+  templates:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${TEMPLATE_SOURCE:?Run sh init.sh first}
+
+networks:
+  student:
+    name: Kolesnikov
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.20.2.0/24
