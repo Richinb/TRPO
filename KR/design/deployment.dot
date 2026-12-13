@@ -1,0 +1,17 @@
+digraph deployment {
+ graph [bgcolor="white", pad=.23, ranksep=.5, nodesep=.5]
+ node [shape=box3d, style=filled, fillcolor="#EDF5F0", color="#376455", fontname="DejaVu Sans"]
+ edge [fontname="DejaVu Sans", fontsize=10, color="#335E55"]
+ browser [label="«device» Клиент\nБраузер на хосте"]
+ subgraph cluster_host {
+   label="«device» Узел Linux / Docker Engine"; fontname="DejaVu Sans"; color="#376455"
+   web [label="«node» web\nGunicorn :8000"]
+   api [label="«node» api\nGunicorn :8000"]
+   db [label="«node» db\nPostgreSQL :5432"]
+   data [shape=cylinder,label="«volume» pgdata"]
+   web -> api [label="bridge service\nHTTP/JSON"]
+   api -> db [label="bridge data\nвнутренняя сеть"]
+   db -> data [label="файлы БД"]
+ }
+ browser -> web [label="127.0.0.1:8010"]
+}

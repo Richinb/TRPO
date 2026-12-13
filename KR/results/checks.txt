@@ -1,0 +1,8 @@
+build-test	Verify the API and web service	2026-12-13T17:39:35.7308809Z Ran 7 tests in 0.021s
+build-test	Verify the API and web service	2026-12-13T17:39:35.7310354Z Destroying test database for alias 'default'...
+build-test	Verify the API and web service	2026-12-13T17:39:36.7235885Z Ran 3 tests in 0.010s
+deploy-verify	Deploy images to a clean runner	2026-12-13T17:40:18.8367389Z PASS: создание заявки через интерфейс и API
+deploy-verify	Deploy images to a clean runner	2026-12-13T17:40:18.8367917Z PASS: закрытие, фильтрация и готовность web → api → db
+deploy-verify	Verify failure handling and recovery	2026-12-13T17:40:34.4896441Z echo "PASS: HTTP 503 with a readable user message during API outage"
+deploy-verify	Verify failure handling and recovery	2026-12-13T17:40:35.1228936Z PASS: HTTP 503 with a readable user message during API outage
+deploy-verify	Verify failure handling and recovery	2026-12-13T17:40:39.9079356Z {"status": "ok"}

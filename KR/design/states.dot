@@ -1,0 +1,11 @@
+digraph states {
+ graph [rankdir=LR, bgcolor="white", pad=.2, nodesep=.5, ranksep=.7]
+ node [shape=box, style="rounded,filled", fillcolor="#EDF5F0", color="#376455", fontname="DejaVu Sans"]
+ edge [fontname="DejaVu Sans", fontsize=10, color="#335E55"]
+ start [shape=circle, label="", style=filled, fillcolor="#376455", width=.19, height=.19]
+ open [label="Открыта\nclosed = false"]
+ closed [label="Закрыта\nclosed = true"]
+ start -> open [label="POST tickets\nполя валидны"]
+ open -> closed [label="PUT close"]
+ closed -> closed [label="Повторный PUT\nрезультат сохраняется"]
+}

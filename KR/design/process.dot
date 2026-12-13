@@ -1,0 +1,11 @@
+digraph process {
+ graph [rankdir=LR, bgcolor="white", pad=.15]
+ node [shape=box, style="rounded,filled", fillcolor="#EDF5F0", color="#3E7666", fontname="DejaVu Sans"]
+ edge [fontname="DejaVu Sans", fontsize=10, color="#3D5650"]
+ user [label="Сотрудник\nзамечает неисправность"]
+ create [label="Регистрация\nтемы и заявителя"]
+ queue [label="Журнал\nоткрытых заявок"]
+ repair [label="Исполнитель\nустраняет проблему"]
+ close [label="Закрытие\nи просмотр истории"]
+ user -> create -> queue -> repair -> close
+}

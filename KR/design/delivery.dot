@@ -1,0 +1,10 @@
+digraph delivery {
+ graph [bgcolor="white", pad=.2, ranksep=.5]
+ node [shape=box, style="rounded,filled", fillcolor="#EDF5F0", color="#376455", fontname="DejaVu Sans"]
+ edge [fontname="DejaVu Sans", fontsize=10, color="#335E55"]
+ git [label="GitHub\nКоммит в main или ручной запуск"]
+ build [label="Исполнитель 1\nСборка образов API и Web\nАвтоматические тесты"]
+ artifact [shape=note,label="Архив проверенных образов\nkr-images.tar.gz"]
+ deploy [label="Исполнитель 2\nДоставка образов и запуск Compose\nПроверка HTTP, отказа, восстановления"]
+ git -> build -> artifact -> deploy
+}

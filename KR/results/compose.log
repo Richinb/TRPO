@@ -1,0 +1,101 @@
+web-1  | [2026-12-13 17:40:15 +0000] [1] [INFO] Starting gunicorn 23.0.0
+web-1  | [2026-12-13 17:40:15 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+web-1  | [2026-12-13 17:40:15 +0000] [1] [INFO] Using worker: sync
+web-1  | [2026-12-13 17:40:15 +0000] [7] [INFO] Booting worker with pid: 7
+web-1  | [2026-12-13 17:40:15 +0000] [8] [INFO] Booting worker with pid: 8
+web-1  | 2026-12-13T17:40:18.361+00:00 127.0.0.1 GET '/health/' 200
+web-1  | 2026-12-13T17:40:18.660+00:00 172.19.0.1 GET '/' 200
+web-1  | 2026-12-13T17:40:18.722+00:00 172.19.0.1 POST '/' 302
+web-1  | 2026-12-13T17:40:18.737+00:00 172.19.0.1 GET '/' 200
+web-1  | 2026-12-13T17:40:18.753+00:00 172.19.0.1 GET '/' 200
+db-1  | Success. You can now start the database server using:
+db-1  |
+db-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+db-1  | initdb: warning: enabling "trust" authentication for local connections
+db-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+db-1  |
+db-1  | waiting for server to start....2026-12-13 17:40:08.472 UTC [42] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1  | 2026-12-13 17:40:08.472 UTC [42] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-13 17:40:08.475 UTC [45] LOG:  database system was shut down at 2026-12-13 17:40:08 UTC
+db-1  | 2026-12-13 17:40:08.479 UTC [42] LOG:  database system is ready to accept connections
+db-1  |  done
+db-1  | server started
+db-1  | CREATE DATABASE
+db-1  |
+api-1  | 2026-12-13T17:40:18.797+00:00 172.19.0.3 GET '/api/v1/tickets/' 200
+api-1  | 2026-12-13T17:40:18.812+00:00 172.19.0.3 GET '/api/v1/tickets/' 200
+db-1  |
+api-1  | 2026-12-13T17:40:18.827+00:00 172.19.0.3 GET '/health/' 200
+api-1  | 2026-12-13T17:40:21.174+00:00 127.0.0.1 GET '/health/' 200
+db-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+api-1  | 2026-12-13T17:40:21.708+00:00 172.19.0.3 GET '/health/' 200
+db-1  |
+db-1  | waiting for server to shut down....2026-12-13 17:40:08.605 UTC [42] LOG:  received fast shutdown request
+api-1  | 2026-12-13T17:40:24.451+00:00 127.0.0.1 GET '/health/' 200
+api-1  | 2026-12-13T17:40:24.988+00:00 172.19.0.3 GET '/health/' 200
+api-1  | 2026-12-13T17:40:27.735+00:00 127.0.0.1 GET '/health/' 200
+api-1  | 2026-12-13T17:40:28.267+00:00 172.19.0.3 GET '/health/' 200
+api-1  | 2026-12-13T17:40:31.026+00:00 127.0.0.1 GET '/health/' 200
+api-1  | 2026-12-13T17:40:31.547+00:00 172.19.0.3 GET '/health/' 200
+api-1  | 2026-12-13T17:40:32.878+00:00 172.19.0.3 GET '/api/v1/tickets/' 200
+api-1  | 2026-12-13T17:40:33.786+00:00 172.19.0.3 POST '/api/v1/tickets/' 201
+api-1  | 2026-12-13T17:40:33.832+00:00 172.19.0.3 GET '/api/v1/tickets/' 200
+api-1  | 2026-12-13T17:40:33.983+00:00 172.19.0.3 POST '/api/v1/tickets/' 201
+api-1  | 2026-12-13T17:40:34.000+00:00 172.19.0.3 GET '/api/v1/tickets/' 200
+api-1  | 2026-12-13T17:40:34.116+00:00 172.19.0.3 PUT '/api/v1/tickets/2/close/' 200
+api-1  | 2026-12-13T17:40:34.134+00:00 172.19.0.3 GET '/api/v1/tickets/' 200
+api-1  | 2026-12-13T17:40:34.358+00:00 127.0.0.1 GET '/health/' 200
+api-1  | [2026-12-13 17:40:34 +0000] [1] [INFO] Handling signal: term
+api-1  | [2026-12-14 00:40:34 +0700] [8] [INFO] Worker exiting (pid: 8)
+api-1  | [2026-12-14 00:40:34 +0700] [9] [INFO] Worker exiting (pid: 9)
+api-1  | [2026-12-13 17:40:34 +0000] [1] [INFO] Shutting down: Master
+api-1  | Operations to perform:
+api-1  |   Apply all migrations: tickets
+api-1  | Running migrations:
+api-1  |   No migrations to apply.
+api-1  | [2026-12-13 17:40:37 +0000] [1] [INFO] Starting gunicorn 23.0.0
+api-1  | [2026-12-13 17:40:37 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+api-1  | [2026-12-13 17:40:37 +0000] [1] [INFO] Using worker: sync
+api-1  | [2026-12-13 17:40:37 +0000] [8] [INFO] Booting worker with pid: 8
+api-1  | [2026-12-13 17:40:37 +0000] [9] [INFO] Booting worker with pid: 9
+api-1  | 2026-12-13T17:40:38.182+00:00 172.19.0.3 GET '/health/' 200
+api-1  | 2026-12-13T17:40:39.142+00:00 127.0.0.1 GET '/health/' 200
+api-1  | 2026-12-13T17:40:39.897+00:00 172.19.0.3 GET '/health/' 200
+db-1  | 2026-12-13 17:40:08.606 UTC [42] LOG:  aborting any active transactions
+db-1  | 2026-12-13 17:40:08.608 UTC [42] LOG:  background worker "logical replication launcher" (PID 48) exited with exit code 1
+db-1  | 2026-12-13 17:40:08.609 UTC [43] LOG:  shutting down
+db-1  | 2026-12-13 17:40:08.610 UTC [43] LOG:  checkpoint starting: shutdown immediate
+db-1  | 2026-12-13 17:40:08.621 UTC [43] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.009 s, sync=0.002 s, total=0.012 s; sync files=301, longest=0.001 s, average=0.001 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE0, redo lsn=0/1949CE0
+db-1  | 2026-12-13 17:40:08.626 UTC [42] LOG:  database system is shut down
+web-1  | 2026-12-13T17:40:18.769+00:00 172.19.0.1 POST '/tickets/1/close/' 302
+web-1  | 2026-12-13T17:40:18.781+00:00 172.19.0.1 GET '/' 200
+web-1  | 2026-12-13T17:40:18.796+00:00 172.19.0.1 GET '/' 200
+web-1  | 2026-12-13T17:40:18.811+00:00 172.19.0.1 GET '/' 200
+web-1  | 2026-12-13T17:40:18.826+00:00 172.19.0.1 GET '/health/' 200
+web-1  | 2026-12-13T17:40:21.707+00:00 127.0.0.1 GET '/health/' 200
+web-1  | 2026-12-13T17:40:24.987+00:00 127.0.0.1 GET '/health/' 200
+db-1  |  done
+web-1  | 2026-12-13T17:40:28.266+00:00 127.0.0.1 GET '/health/' 200
+db-1  | server stopped
+db-1  |
+db-1  | PostgreSQL init process complete; ready for start up.
+db-1  |
+db-1  | 2026-12-13 17:40:08.725 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1  | 2026-12-13 17:40:08.726 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-12-13 17:40:08.726 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-12-13 17:40:08.727 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-13 17:40:08.729 UTC [58] LOG:  database system was shut down at 2026-12-13 17:40:08 UTC
+db-1  | 2026-12-13 17:40:08.732 UTC [1] LOG:  database system is ready to accept connections
+web-1  | 2026-12-13T17:40:31.546+00:00 127.0.0.1 GET '/health/' 200
+web-1  | 2026-12-13T17:40:32.876+00:00 172.19.0.1 GET '/' 200
+web-1  | 2026-12-13T17:40:33.173+00:00 172.19.0.1 GET '/favicon.ico' 404
+web-1  | 2026-12-13T17:40:33.784+00:00 172.19.0.1 POST '/' 302
+web-1  | 2026-12-13T17:40:33.830+00:00 172.19.0.1 GET '/' 200
+web-1  | 2026-12-13T17:40:33.980+00:00 172.19.0.1 POST '/' 302
+web-1  | 2026-12-13T17:40:33.996+00:00 172.19.0.1 GET '/' 200
+web-1  | 2026-12-13T17:40:34.115+00:00 172.19.0.1 POST '/tickets/2/close/' 302
+web-1  | 2026-12-13T17:40:34.132+00:00 172.19.0.1 GET '/' 200
+web-1  | 2026-12-13T17:40:34.879+00:00 127.0.0.1 GET '/health/' 503
+web-1  | 2026-12-13T17:40:35.113+00:00 172.19.0.1 GET '/' 503
+web-1  | 2026-12-13T17:40:38.180+00:00 127.0.0.1 GET '/health/' 200
+web-1  | 2026-12-13T17:40:39.896+00:00 172.19.0.1 GET '/health/' 200

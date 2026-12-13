@@ -1,0 +1,4 @@
+NAME       IMAGE                COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+kr-api-1   trpo-kr-api:local    "sh -c 'python manag…"   api       34 seconds ago   Up 4 seconds (healthy)    8000/tcp
+kr-db-1    postgres:16-alpine   "docker-entrypoint.s…"   db        35 seconds ago   Up 32 seconds (healthy)   5432/tcp
+kr-web-1   trpo-kr-web:local    "gunicorn --bind 0.0…"   web       33 seconds ago   Up 25 seconds (healthy)   127.0.0.1:8010->8000/tcp

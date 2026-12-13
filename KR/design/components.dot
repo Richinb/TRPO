@@ -1,0 +1,12 @@
+digraph components {
+ graph [bgcolor="white", pad=.23, nodesep=.6, ranksep=.55]
+ node [shape=component, style=filled, fillcolor="#EFF5F2", color="#376455", fontname="DejaVu Sans"]
+ edge [fontname="DejaVu Sans", fontsize=10, color="#335E55"]
+ browser [shape=box,label="Браузер пользователя"]
+ ui [label="«component»\nWeb Django\nФормы, HTML, HTTP-клиент"]
+ api [label="«component»\nTickets API Django\nПроверка данных, команды, ORM"]
+ db [shape=cylinder,label="PostgreSQL\nТаблица tickets_ticket"]
+ browser -> ui [label="HTTP / HTML"]
+ ui -> api [label="HTTP / JSON, Bearer"]
+ api -> db [label="Доступ через ORM"]
+}
