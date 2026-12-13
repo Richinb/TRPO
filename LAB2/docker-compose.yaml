@@ -13,8 +13,7 @@ services:
       timeout: 3s
       retries: 20
   web:
-    image: ${APP_IMAGE:-trpo-lab2:1.0}
-    build: .
+    image: ${APP_IMAGE:-richinb/trpo:lab2}
     ports:
       - "127.0.0.1:8007:8000"
     environment:
